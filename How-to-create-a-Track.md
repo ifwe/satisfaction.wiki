@@ -40,7 +40,27 @@ This would be your `build.sbt` file.
 
 For Hive tracks, you'll want to depend on the core, hadoop, hive-ms, and hive modules, (for what ever the current release is).  You'll probably also want to include the magnificent [Brickhouse](http://github.com/klout/brickhouse) project, for its helpful Hive UDFs.
 
+## Define your Track
 
+Next, you'll need to define the Scala class for defining your Track.  If your workflow consists mostly of Hive scripts, then you'll want to define it as a Hive track.
+
+
+In directory `src/main/scala/myorg/satisfy/mytrack`, create a file `MyTrack.scala`, which would look similar to this:
+
+    package myorg
+    package satisfy
+    package my track
+
+    
+    import satisfaction._
+    import satisfaction.hadoop.hive._
+    import satisfaction.hadoop.hive.ms._
+    import satisfaction.notifier.EmailNotified
+    import satisfaction.retry.Retryable
+
+    class MyTrack extends HiveTrack(TrackDescriptor("MyTrack")) with Hourly with EmailNotified with Retryable {
+
+    }
 
 
  

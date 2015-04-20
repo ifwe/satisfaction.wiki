@@ -59,8 +59,17 @@ In directory `src/main/scala/myorg/satisfy/mytrack`, create a file `MyTrack.scal
     import satisfaction.retry.Retryable
 
     class MyTrack extends HiveTrack(TrackDescriptor("MyTrack")) with Hourly with EmailNotified with Retryable {
+        
+         override def timeOffset = minuteOfHour( 15)
+         override def notifyOnFailure = true;
+         override def notifyOnSuccess = false;
+         override def retryNotifier = Some(notifier)
+     
+         override def recipients = Set("bigdata@myorg.org")
 
     }
 
 
- 
+ Notice how the track extends the `Hourly` trait.  This defines the track to run every hour, at 15 minutes past the hour. Other frequencies can be defined, or the track could be defined to run according to a `crontab` specification.
+
+Notice also that it has the `EmailNotified` trait.  This allows you to be notified by email if a job were to fail for whatever reason. (These things do happen occasionally, and you might want to find out about it :8ball: ).  On job failures, we also define the track to be restarted automatically, so that the job can overcome transitory issues, like network problems, or temporary lack of disk space, etc.

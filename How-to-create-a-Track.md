@@ -73,3 +73,9 @@ In directory `src/main/scala/myorg/satisfy/mytrack`, create a file `MyTrack.scal
  Notice how the track extends the `Hourly` trait.  This defines the track to run every hour, at 15 minutes past the hour. Other frequencies can be defined, or the track could be defined to run according to a `crontab` specification.
 
 Notice also that it has the `EmailNotified` trait.  This allows you to be notified by email if a job were to fail for whatever reason. (These things do happen occasionally, and you might want to find out about it :8ball: ).  On job failures, we also define the track to be restarted automatically, so that the job can overcome transitory issues, like network problems, or temporary lack of disk space, etc.
+
+##  Define your `init` method
+
+There's probably a more `Scala` like to do this, ( and this may change in future releases, if there is a more elegant solution), but right now, the semantics of your workflow are defined by a method called `init` which gets invoked right after the Track gets created.  In the `init` method, you would define the Hive tables that you are reading from, and which you are creating.  You also define the "goals" for the track, by referencing the Hive HQL scripts which actually create your tables.
+
+For the sake of this example,  

@@ -9,9 +9,16 @@ Satisfaction uses _Evidence_ to find out if a Goal has actually been satisfied. 
 
 ## Variables and Witnesses 
 
-Often times the datasets that Satisfaction creates are parameterized by certain variables
+Often times the datasets that Satisfaction creates are parameterized by certain Variables.  For example, many datasets that we want to produce are generated on a daily or hourly basis, so we would often have a different set of data for these different periods. These time-based Variable's are known as TemporalVariables, but they aren't the only type of variables.  
+
+A specific set of values for a set of Variables is known as a Witness. A specific dataset of a DataOutput for a given Witness is a DataInstance.  For example, a possible Witness for an hourly job might be (( Variable("dt") -> "20150831"), ( Variable("hour") -> "15" ).  
+
+If you are familiar with Hive, think of a DataOutput as being analogous to a partitioned Hive table, and a DataInstance to be a specific Hive Partition.  The Variables are analogous to the table's partition columns, and the Witness would be the values of those columns for the specific partition.  Similarily, you could consider a DataOutput to be a top-level folder on some filesystem (like HDFS), and the DataInstance would be some sub-folder containing actual data, whose path would correspond to a specific Witness.  Essentially, a Witness is a specific Variable substitution, or a key-value Map, but typed as a separate type to be more explicit.
+
+Each Goal has a set of Variables associated with it, which (usually) is the set of Variables associated with the Goal's DataOutput.  An Evidence object will tell you if it has been satisfied for a specific Witness.  Given a specific Witness, a DataOutput will be able to produce a specific DataInstance.
+
 
 ## Satisfier's and SatisfierFactory's
 
-To actually produce the dataset, a Goal 
+To actually produce the dataset, some actual process or job needs to be run.  Usually this is some sort of Hadoop job, like executing a Hive query, but can be any sort of batch ETL processing.
 

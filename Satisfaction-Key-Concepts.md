@@ -1,6 +1,9 @@
+
+# Satisfaction Key Concepts 
+
 Here are some of the key concepts of Satisfaction
 
-# Goals
+## Goals
 A Goal represents a dataset that we wish to create, along with how to generate that dataset. Satisfaction is about the data, and making sure that we can generate that data. The Satisfaction Engine will do everything it can to "satisfy" the Goal.   
 
 ## DataOutputs and Evidence

@@ -25,5 +25,5 @@ Each Goal has a set of Variables associated with it, which (usually) is the set 
 
 To actually produce the dataset, some actual process or job needs to be run.  Usually this is some sort of Hadoop job, like executing a Hive query, but can be any sort of batch ETL processing.  The object which actually runs the process extends the Satisfier trait, which has a method _satisfy_ which takes a Witness, and produces an ExecutionResult, which describes if the process succeeded or failed, and various properties about the process.  Satisfaction comes with Satisfiers for Hive and Hadoop MR, and others are being implemented for other technologies, like Spark and Spark SQL.
 
-To be more flexible, a Goal needs a SatisfierFactory rather than just a Satisfier.
+To be more flexible, a Goal needs a SatisfierFactory rather than just a Satisfier. This is to allow a Goal to be satisfied for multiple Witnesses at the same time, without sharing any state between them.  If one's Satisfier is truly stateless, then a singleton Satisfier can be used, 
 

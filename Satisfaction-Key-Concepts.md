@@ -34,4 +34,5 @@ Goals can have dependencies on other Goals. That is to say, one can not start sa
 For any particular Witness, Goal.addDependency adds a dependency on the DataInstance of the dependent goal, for the same Witness.  There are times when you want to be dependent on the DataInstance for a different Witness.  For example, if you have a Goal which is partitioned by dt, which represents "processing date", it may be dependent upon events which are partitioned by the "transaction date" or when the events actually occured. The Goal would be dependent upon the DataInstance for the previous day.
 
 
+## Tracks and "Top Level Goals"
 

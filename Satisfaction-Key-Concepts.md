@@ -25,5 +25,13 @@ Each Goal has a set of Variables associated with it, which (usually) is the set 
 
 To actually produce the dataset, some actual process or job needs to be run.  Usually this is some sort of Hadoop job, like executing a Hive query, but can be any sort of batch ETL processing.  The object which actually runs the process extends the Satisfier trait, which has a method _satisfy_ which takes a Witness, and produces an ExecutionResult, which describes if the process succeeded or failed, and various properties about the process.  Satisfaction comes with Satisfiers for Hive and Hadoop MR, and others are being implemented for other technologies, like Spark and Spark SQL.
 
-To be more flexible, a Goal needs a SatisfierFactory rather than just a Satisfier. This is to allow a Goal to be satisfied for multiple Witnesses at the same time, without sharing any state between them.  If one's Satisfier is truly stateless, then a singleton Satisfier can be used, 
+To be more flexible, a Goal needs a SatisfierFactory rather than just a Satisfier. This is to allow a Goal to be satisfied for multiple Witnesses at the same time, without sharing any state between them.  If one's Satisfier is truly stateless, then a singleton Satisfier can be used,  using the Goal.SatisfierFactory constructor.
+
+## Dependencies and Witness Mappings
+
+Goals can have dependencies on other Goals. That is to say, one can not start satisfying a Goal, or create the DataOutput of a Goal for a particular Witness, until the DataOutput from some other Goal has been produced.  This is done through the Goal.addDependency() method. (FYI, Goals themselves are immutable; Goal.addDependency() returns a new Goal with the dependency, rather than changing the state of some underlying structure. This is pretty standard for immutable Scala objects.)
+
+For any particular Witness, Goal.addDependency adds a dependency on the DataInstance of the dependent goal, for the same Witness.  There are times when you want to be dependent on the DataInstance for a different Witness.  For example, if you have a Goal which is partitioned by dt, which represents "processing date", it may be dependent upon events which are partitioned by the "transaction date" or when the events actually occured. The Goal would be dependent upon the DataInstance for the previous day.
+
+
 

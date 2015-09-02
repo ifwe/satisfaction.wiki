@@ -36,3 +36,6 @@ For any particular Witness, Goal.addDependency adds a dependency on the DataInst
 
 ## Tracks and "Top Level Goals"
 
+Data Engineers and Data Scientists should organize their jobs and workflows into cohesive units called "Tracks".  A Track is a unit of deployment for a project, and should be associated with one or more "Top-Level" DataOutput's ( usually one), which is the major result of all those jobs.  A Track represents something which can be deployed to Satisfaction.
+
+To create a Track, one would generally create a Git repo for a Scala project, which will contain the DSL for the Track.  The 

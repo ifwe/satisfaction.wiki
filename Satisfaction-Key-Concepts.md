@@ -38,4 +38,7 @@ For any particular Witness, Goal.addDependency adds a dependency on the DataInst
 
 Data Engineers and Data Scientists should organize their jobs and workflows into cohesive units called "Tracks".  A Track is a unit of deployment for a project, and should be associated with one or more "Top-Level" DataOutput's ( usually one), which is the major result of all those jobs.  A Track represents something which can be deployed to Satisfaction.
 
-To create a Track, one would generally create a Git repo for a Scala project, which will contain the DSL for the Track.  The 
+### Development model 
+
+To create a Track, one would generally create a Git repo for a Scala project, which will contain the DSL for the Track.  The developer would usually copy an existing project and modify it. (Eventually we will develop tools to generate skeleton projects from a template, something like Typesafe Activator or giter8 ).  It would be a standard Scala project, which uses __sbt__ to build, and imports the SBT Satisfaction plugin.
+

@@ -40,5 +40,5 @@ Data Engineers and Data Scientists should organize their jobs and workflows into
 
 ### Development model 
 
-To create a Track, one would generally create a Git repo for a Scala project, which will contain the DSL for the Track.  The developer would usually copy an existing project and modify it. (Eventually we will develop tools to generate skeleton projects from a template, something like Typesafe Activator or giter8 ).  It would be a standard Scala project, which uses __sbt__ to build, and imports the SBT Satisfaction plugin.
+To create a Track, one would generally create a Git repo for a Scala project, which will contain the DSL for the Track.  The developer would usually copy an existing project and modify it. (Eventually we will develop tools to generate skeleton projects from a template, something like Typesafe Activator or giter8 ).  It would be a standard Scala project, which uses __sbt__ to build, and imports the SBT Satisfaction plugin.  Some more guidance into writing a Track is available on the page [How To Write a Track](How To Write A Track)
 
